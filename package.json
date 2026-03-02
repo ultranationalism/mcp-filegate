@@ -6,7 +6,8 @@
   "main": "src/index.ts",
   "scripts": {
     "start": "bun src/index.ts",
-    "dev": "bun --watch src/index.ts"
+    "dev": "bun --watch src/index.ts",
+    "test": "bun test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
