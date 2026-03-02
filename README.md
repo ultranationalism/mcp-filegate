@@ -10,15 +10,36 @@ Signal files are stored in `/tmp/opencode-signals/` as `{signal_id}.signal`. A w
 
 ## Installation
 
+Requires [Bun](https://bun.sh) ≥ 1.0.
+
 ```bash
+git clone <this-repo> mcp-filegate
+cd mcp-filegate
 bun install
+bun link        # installs `mcp-filegate` command globally (~/.bun/bin/)
 ```
 
-Requires [Bun](https://bun.sh) ≥ 1.0.
+To verify:
+
+```bash
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | mcp-filegate
+```
 
 ## MCP Configuration
 
-Add to your MCP client config (e.g., `~/.config/opencode/config.json`):
+Because `bun link` puts the binary on your `PATH`, no absolute path is needed:
+
+```json
+{
+  "mcpServers": {
+    "filegate": {
+      "command": "mcp-filegate"
+    }
+  }
+}
+```
+
+If you prefer to reference the source directly without installing:
 
 ```json
 {

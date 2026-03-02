@@ -10,15 +10,36 @@ Background subagent 之间没有原生的同步原语。本服务让一个 subag
 
 ## 安装
 
+需要 [Bun](https://bun.sh) ≥ 1.0。
+
 ```bash
+git clone <this-repo> mcp-filegate
+cd mcp-filegate
 bun install
+bun link        # 将 `mcp-filegate` 命令安装到用户级别 (~/.bun/bin/)
 ```
 
-需要 [Bun](https://bun.sh) ≥ 1.0。
+验证是否安装成功：
+
+```bash
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | mcp-filegate
+```
 
 ## MCP 配置
 
-在 MCP 客户端配置文件中添加（例如 `~/.config/opencode/config.json`）：
+`bun link` 会将可执行文件加入 `PATH`，因此配置中无需写绝对路径：
+
+```json
+{
+  "mcpServers": {
+    "filegate": {
+      "command": "mcp-filegate"
+    }
+  }
+}
+```
+
+如果不想全局安装，也可以直接引用源文件：
 
 ```json
 {
