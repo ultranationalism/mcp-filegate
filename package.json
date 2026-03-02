@@ -4,6 +4,9 @@
   "description": "MCP Server for file-based signal synchronization between OpenCode subagents",
   "type": "module",
   "main": "src/index.ts",
+  "bin": {
+    "mcp-filegate": "src/index.ts"
+  },
   "scripts": {
     "start": "bun src/index.ts",
     "dev": "bun --watch src/index.ts",
